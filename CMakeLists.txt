@@ -13,12 +13,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(Project-001
-    // src/main.c
+    src/main.c
 )
 
-target_include_directories(Project-001
-    ${PROJECT_SOURCE_DIR}/include
-)
+# target_include_directories(Project-001
+    # ${PROJECT_SOURCE_DIR}/include
+# )
 
 target_compile_options(Project-001 PRIVATE
     $<$<COMPILE_LANGUAGE:C>: -Wall;-Wextra;-Wpedantic>
