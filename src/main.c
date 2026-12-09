@@ -6,6 +6,12 @@
 #include<sys/wait.h>
 
 int main(int argc , char *argv[]){
+
+    if(argc < 2){
+        printf("No command is stated so the process is going to abort.");
+        return EXIT_FAILURE;
+    }
+
     pid_t pid = fork();
 
     if(pid == 0){
@@ -25,8 +31,18 @@ int main(int argc , char *argv[]){
         printf("the parent pid : %d\n",getpid());
 
         int status;
-
         int wt_status = waitpid(pid , &status , 0);
+
+        while(wt_status == -1){
+            if(errno == EINTR){
+                printf("the waitpid is interrupted by a signal causing the error %s(%d).\n",strerror(errno) , errno);
+                wt_status = waitpid(pid , &status , 0);
+            }
+            else{
+                printf("The waitpid terminated due to error %s (error code : %d).\n",strerror(errno) , errno);
+                return EXIT_FAILURE;
+            }
+        }
 
         if(wt_status > 0){
             if(WIFEXITED(status)){
@@ -43,16 +59,14 @@ int main(int argc , char *argv[]){
                 printf("child is stopped due to a stop signal : %d\n",stop_sig);
             }
         }
-        else if(wt_status == -1){
-            printf("the waitpid is failed due to %s with error code : %d.\n",strerror(errno) , errno);
-            _exit(EXIT_FAILURE);
-        }
+
+        
     }
     else{
         //fork failed
 
         printf("the fork system call failed due to error %s with error code %d.\n",strerror(errno) , errno);
-        _exit(EXIT_FAILURE);
+        return EXIT_FAILURE;
     }
 
     return 0;
