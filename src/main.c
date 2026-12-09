@@ -1,9 +1,4 @@
-#include<stdio.h>
-#include<unistd.h>
-#include<string.h>
-#include<errno.h>
-#include<stdlib.h>
-#include<sys/wait.h>
+#include"../include/shell.h"
 
 int main(int argc , char *argv[]){
 
