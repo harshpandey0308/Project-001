@@ -66,3 +66,35 @@ int main(int argc , char *argv[]){
 
     return 0;
 }
+
+
+
+
+/*
+string in_com = " ";
+while(in_com != "exit"){
+    display_prompt();
+    
+    if(!std::getline(std::cin , in_com)){
+      break;
+    }
+
+    if(is_empty(in_com)){
+      continue;
+    }
+    else if(in_com == "exit"){
+       break;
+    }
+
+    bool pars_succ = parse_comm(string in_com);
+
+    if(pars_succ){
+      com_exe_eng(char *arg[]);    
+    }
+    else{
+       cout<<"Invalid command"<<endl;
+    }
+    
+}
+
+*/
