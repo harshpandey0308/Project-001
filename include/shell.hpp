@@ -2,12 +2,12 @@
 #define SHELL_HPP
 
 #include<unistd.h>
+#include<iostream>
 #include<string>
+#include<cstring>
 #include<errno.h>
 #include<cstdlib>
-#include<stdbool>
 #include<sys/wait.h>
-#include<ctype>
 #include<algorithm>
 #include"parser.hpp"
 
