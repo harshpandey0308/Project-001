@@ -9,3 +9,27 @@ This project explores the concept of shell , how shell works. How it connects th
  #### ➡️ fork() - this is a system call which creates a new process which acts as a child process for the current process.
  #### ➡️ execvp() - this is a system call coming straight from the exec family , its main aim is to replace the child process from the given process. The execvp accepts process name and an array of constant pointer , which stores the command of the user.
  #### ➡️ waitpid() - this system call is invoked in parent process , its main aim is to wait for child process to exit and stores its exit status.
+
+# Day-2
+### previously we created a command execution engine. It basically takes the command of user and execute it and then automatically exits , but  what if user want to work more on the terminal. So today we add interactive command execution engine , which opens and close on the user command.Basically we have install a while loop which iterate until either user enters "exit" or press 'ctrl+D'(EOF).The loop start with  printing user_name and wait for user command , then after user press enter it checks whether the command is empty or not , if it is empty the loop will continue from the beginning but if not , the command will be send for the parsing and after parsing the execution engine runs the command and shows output.
+
+#### Basic commands running on the shell:
+```console
+    @Eren:/$ pwd
+    /home/hars_030131_h/projects/Project-01/Project-001
+    child exited normally with exit code : 0
+    @Eren:/$ ls -l
+    total 24
+    -rw-r--r-- 1 hars_030131_h hars_030131_h  564 Dec 11 04:26 CMakeLists.txt
+    -rw-r--r-- 1 hars_030131_h hars_030131_h 1069 Dec  7 02:48 LICENSE
+    -rw-r--r-- 1 hars_030131_h hars_030131_h 1121 Dec  7 08:26 README.md
+    drwxr-xr-x 3 hars_030131_h hars_030131_h 4096 Dec 12 03:45 build
+    drwxr-xr-x 2 hars_030131_h hars_030131_h 4096 Dec 11 03:45 include
+    drwxr-xr-x 2 hars_030131_h hars_030131_h 4096 Dec 11 03:45 src
+    child exited normally with exit code : 0
+    @Eren:/$ pwd
+    /home/hars_030131_h/projects/Project-01/Project-001
+    child exited normally with exit code : 0
+    @Eren:/$ exit
+
+```
