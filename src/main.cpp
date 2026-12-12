@@ -1,24 +1,30 @@
 #include"../include/shell.hpp"
 
+using namespace std;
+
 void display_prompt(){
-    cout<<"@Eren:/$";
+    cout<<"@Eren:/$ ";
 }
 
-bool is_empty(const string& input){
+bool is_arg_empty(const std::string& input){
     return std::all_of(input.begin() , input.end() , [](unsigned char ch){
         return isspace(ch);
     });
 }
 
-void comm_exec_eng(const comm_struct& args){
-    if(args.arg_c == 0){
-        return;
+void clean_vector(std::vector<string>& vec){
+    vec.clear();
+}
+
+int comm_exec_eng(comm_struct& args){
+    if(args.comp.size() == 0){
+        return 0;
     }
 
     std::vector<char *> argv;
 
-    for(auto& arg: args){
-        argv.push_back(arg.comp.data());
+    for(auto& arg: args.comp){
+        argv.push_back(arg.data());
     }
 
     argv.push_back(nullptr);
@@ -27,30 +33,30 @@ void comm_exec_eng(const comm_struct& args){
 
     if(pid == 0){
         //child process
-        cout<<"child pid : "<<getpid()<<endl;
+        //cout<<"child pid : "<<getpid()<<endl;
 
-        cout<<"the number of argument is "<<arg_count<<endl;
-        int cmd = execvp();
+        //cout<<"the number of argument is "<<args.comp.size()<<endl;
+        int cmd = execvp(argv[0] , &argv[0]);
 
         if(cmd == -1){
-            cout<<"the execvp is failed due to error "<<strerror(errno)<<"with error code : "<<errno<<endl;
+            cout<<"the execvp is failed due to error "<<std::strerror(errno)<<"with error code : "<<errno<<endl;
             _exit(EXIT_FAILURE);
         }
     }
     else if(pid > 0){
         //parent process
-        cout<<"the parent pid : "<<getpid()<<endl;
+        //cout<<"the parent pid : "<<getpid()<<endl;
 
         int status;
         int wt_status = waitpid(pid , &status , 0);
 
         while(wt_status == -1){
             if(errno == EINTR){
-                cout<<"the waitpid is interrupted by a signal causing the error "<<strerror(errno)<<"("<<errno<<")"<<endl;
+                cout<<"the waitpid is interrupted by a signal causing the error "<<std::strerror(errno)<<"("<<errno<<")"<<endl;
                 wt_status = waitpid(pid , &status , 0);
             }
             else{
-                cout<<"The waitpid terminated due to error"<<strerror(errno)<<"(error code : "<<errno<<")"<<endl;
+                cout<<"The waitpid terminated due to error"<<std::strerror(errno)<<"(error code : "<<errno<<")"<<endl;
                 return EXIT_FAILURE;
             }
         }
@@ -75,10 +81,11 @@ void comm_exec_eng(const comm_struct& args){
     }
     else{
         //fork failed
-
-        cout<<"the fork system call failed due to error"<<strerror(errno)<<"with error code "<<errno<<endl;
+        cout<<"the fork system call failed due to error"<<std::strerror(errno)<<"with error code "<<errno<<endl;
         return EXIT_FAILURE;
     }
+
+    return EXIT_SUCCESS;
 }
 
 int main(void){
@@ -93,21 +100,27 @@ int main(void){
             break;
         }
 
-        if(is_empty(input_com)){
+        if(is_arg_empty(input_com)){
             continue;
         }
         else if(input_com == "exit"){
             break;
         }
 
-        comm_struct instr = parse_command(input_com , &comm_args);
+        clean_vector(comm_args.comp);
 
-        if(instr == NULL){
-            cout<<"Invalid command, TRY other commands"<<endl;
+        bool instr = parse_command(input_com , comm_args);
+
+        if(instr == false){
+            cout<<"No command enter"<<endl;
             continue;
         }
         else{
-            com_exe_eng(comm_args);
+            int succ = comm_exec_eng(comm_args);
+            if(succ){
+               cout<<"Command execution failed"<<endl; 
+               continue;
+            }
         }
 
     }
