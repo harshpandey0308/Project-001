@@ -16,6 +16,8 @@ void clean_vector(std::vector<string>& vec){
     vec.clear();
 }
 
+
+
 int comm_exec_eng(comm_struct& args){
     if(args.comp.size() == 0){
         return 0;
