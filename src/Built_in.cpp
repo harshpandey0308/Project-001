@@ -1,13 +1,8 @@
-#include<iostream>
-#include<vector>
-#include<string>
-#include<cstdlib>
-#include"../include/shell.hpp"
-#include"../include/parser.hpp"
+#include"../include/Built_in.hpp"
 
 using namespace std;
 
-int builtin_cd(const std::vector<std::string>& cmd){
+int builtin_cd(std::vector<std::string>& cmd){
     const char* path;
 
     if(cmd.size() == 1){
@@ -15,12 +10,12 @@ int builtin_cd(const std::vector<std::string>& cmd){
        if(path != nullptr){
           int succ_flg = chdir(path);
           if(succ_flg == -1){
-            perror("system error occurred");
+            perror("cd");
             return 1;
           }
        }
        else{
-        cout<<"path doesn't exists"<<endl;
+        cerr<<"cd: HOME not set"<<endl;
         return 1;
        }
     }
@@ -28,12 +23,12 @@ int builtin_cd(const std::vector<std::string>& cmd){
         path = cmd[1].c_str();
         int succ_flg = chdir(path);
         if(succ_flg == -1){
-            perror("cd:path doesn't exist");
+            perror("cd");
             return 1;
         }
     }
     else if(cmd.size() > 2){
-        cout<<"cd:too many arguments"<<endl;
+        cerr<<"cd:too many arguments"<<endl;
         return 1;
     }
 
@@ -41,3 +36,24 @@ int builtin_cd(const std::vector<std::string>& cmd){
 
     return 0;
 }
+
+
+/*
+########### COMMAND DISPATCHER ##############
+
+if(is_built_in(comm_args.comp[0])){
+    int builtin_succ = builtin_cd(comm_args.comp);
+        if(builtin_succ == 1){
+            cerr<<"cmd failed to execute"<<'\n';
+            continue;
+        }
+}
+else{
+    int succ = comm_exec_eng(comm_args);
+    if(succ){
+        cout<<"Command execution failed"<<endl; 
+        continue;
+    }
+}
+
+*/
