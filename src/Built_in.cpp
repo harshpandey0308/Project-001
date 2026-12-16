@@ -31,10 +31,11 @@ int builtin_cd(std::vector<std::string>& cmd){
         cerr<<"cd:too many arguments"<<endl;
         return 1;
     }
-
-
-
     return 0;
+}
+
+int buitin_pwd(const std::vector<std::string>& cmd){
+    //current working directory
 }
 
 
