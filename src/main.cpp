@@ -18,28 +18,11 @@ void clean_vector(std::vector<string>& vec){
 }
 
 bool is_built_in(const std::string& cmd){
-    if(cmd == "cd"){
+    if(cmd == "cd" || cmd == "exit"){
         return true;
     }
 
     return false;
-}
-
-COMM_STAT command_Dispatcher(const comm_struct& cmd){
-    if(is_built_in(cmd.comp[0])){
-        int builtin_succ = builtin_cd(cmd.comp);
-        if(builtin_succ == 1){
-            cerr<<"cmd failed to execute"<<'\n';
-            return COMM_STAT::FAILURE;
-        }
-    }
-    else{
-        int succ = comm_exec_eng(cmd);
-        if(succ){
-            cout<<"Command execution failed"<<endl;
-            return COMM_STAT::FAILURE;
-        }
-    }
 }
 
 
@@ -115,6 +98,33 @@ int comm_exec_eng(comm_struct& args){
     return EXIT_SUCCESS;
 }
 
+
+COMM_STAT command_Dispatcher(comm_struct& cmd){
+    if(is_built_in(cmd.comp[0])){
+        int builtin_succ;
+        if(cmd.comp[0] == "cd"){
+          builtin_succ = builtin_cd(cmd.comp);
+        }
+        else{
+            return COMM_STAT::EXIT_REQUESTED;
+        }
+         
+        if(builtin_succ == 1){
+            cerr<<"cmd failed to execute"<<'\n';
+            return COMM_STAT::FAILURE;
+        }
+    }
+    else{
+        int succ = comm_exec_eng(cmd);
+        if(succ){
+            cout<<"Command execution failed"<<endl;
+            return COMM_STAT::FAILURE;
+        }
+    }
+
+    return COMM_STAT::SUCCESS;
+}
+
 int main(void){
     comm_struct comm_args;
 
@@ -132,10 +142,6 @@ int main(void){
         if(is_arg_empty(input_com)){
             continue;
         }
-        else if(input_com == "exit"){
-            status = COMM_STAT::EXIT_REQUESTED;
-            continue;
-        }
 
         clean_vector(comm_args.comp);
 
@@ -146,11 +152,9 @@ int main(void){
             continue;
         }
         else{
-            
-            
-        }
+            status = command_Dispatcher(comm_args);
 
-        status = COMM_STAT::SUCCESS;
+        }
 
     }
 
