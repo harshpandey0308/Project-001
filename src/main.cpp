@@ -4,7 +4,12 @@
 using namespace std;
 
 void display_prompt(){
-    cout<<"@Eren:/$ ";
+    std::string cur_dir = get_current_directory();
+    if(cur_dir == ""){
+        cerr<<"Directory not available"<<endl;
+        cout<<"@Eren:"<<"$ ";
+    }
+    cout<<"@Eren:"<<cur_dir<<"$ ";
 }
 
 bool is_arg_empty(const std::string& input){
@@ -18,7 +23,7 @@ void clean_vector(std::vector<string>& vec){
 }
 
 bool is_built_in(const std::string& cmd){
-    if(cmd == "cd" || cmd == "exit"){
+    if(cmd == "cd" || cmd == "exit" || cmd == "pwd"){
         return true;
     }
 
@@ -105,12 +110,19 @@ COMM_STAT command_Dispatcher(comm_struct& cmd){
         if(cmd.comp[0] == "cd"){
           builtin_succ = builtin_cd(cmd.comp);
         }
-        else{
+        else if(cmd.comp[0] == "pwd"){
+            builtin_succ = builtin_pwd();
+        }
+        else if(cmd.comp[0] == "exit"){
             return COMM_STAT::EXIT_REQUESTED;
         }
+        else{
+            cout<<"No commands in the terminal"<<endl;
+            return COMM_STAT::FAILURE;
+        }
          
-        if(builtin_succ == 1){
-            cerr<<"cmd failed to execute"<<'\n';
+        if(builtin_succ != 0){
+            cerr<<cmd.comp[0]<<": cmd failed to execute"<<'\n';
             return COMM_STAT::FAILURE;
         }
     }
