@@ -2,6 +2,22 @@
 
 using namespace std;
 
+std::string get_current_directory(){
+    const long unsigned int buf_size = 1024;
+    char path_buf[buf_size] = "";
+
+    if(getcwd(path_buf , buf_size) == nullptr){
+        perror("pwd");
+        return "";
+    }
+
+    std::string dir;
+
+    dir = path_buf;
+
+    return dir;
+}
+
 int builtin_cd(std::vector<std::string>& cmd){
     const char* path;
 
@@ -34,8 +50,16 @@ int builtin_cd(std::vector<std::string>& cmd){
     return 0;
 }
 
-int buitin_pwd(const std::vector<std::string>& cmd){
+int builtin_pwd(){
     //current working directory
+    std::string dir = get_current_directory();
+
+    if(dir == ""){
+        return 1;
+    }
+
+    cout<<dir<<'\n';
+    return 0;
 }
 
 
