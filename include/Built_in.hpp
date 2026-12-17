@@ -8,6 +8,10 @@
 #include"../include/shell.hpp"
 #include"../include/parser.hpp"
 
+std::string get_current_directory();
+
 int builtin_cd(std::vector<std::string>& cmd);
+
+int builtin_pwd();
 
 #endif
