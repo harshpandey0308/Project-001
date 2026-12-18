@@ -8,7 +8,17 @@ void display_prompt(){
     if(cur_dir == ""){
         cerr<<"Directory not available"<<endl;
         cout<<"@Eren:"<<"$ ";
+        return;
     }
+
+    const char * home = std::getenv("HOME");
+    
+    size_t pos = cur_dir.find(home);
+    if(pos != std::string::npos){
+        cur_dir.replace(pos , home.length() , "~");
+    }
+
+    
     cout<<"@Eren:"<<cur_dir<<"$ ";
 }
 
@@ -79,7 +89,7 @@ int comm_exec_eng(comm_struct& args){
         if(wt_status > 0){
             if(WIFEXITED(status)){
                 int exit_code = WEXITSTATUS(status);
-                cout<<"child exited normally with exit code : "<<exit_code<<endl;
+                //cout<<"child exited normally with exit code : "<<exit_code<<endl;
             }
             else if(WIFSIGNALED(status)){
                 int sig_code = WTERMSIG(status);
@@ -105,6 +115,9 @@ int comm_exec_eng(comm_struct& args){
 
 
 COMM_STAT command_Dispatcher(comm_struct& cmd){
+    if(cmd.comp.size() == 0){
+        return COMM_STAT::FAILURE;
+    }
     if(is_built_in(cmd.comp[0])){
         int builtin_succ;
         if(cmd.comp[0] == "cd"){
