@@ -1,6 +1,19 @@
 # Project-001
 This project explores the concept of shell , how shell works. How it connects the user to the kernel and how it parse and executes the user commands. The aim of this project is to create a small working shell.
 
+```console
+    ________     _______      ________ 
+   |            |      |     |           |\        |
+   |            |      |     |           | \       |
+   |            |      |     |           |  \      |
+   |            |______|     |           |   \     |   
+   |_______     |\           |_______    |    \    |
+   |            | \          |           |     \   |
+   |            |  \         |           |      \  | 
+   |            |   \        |           |       \ |
+   |_______     |    \       |________   |        \|
+```
+
 
 # Day-1
 ### Shell is a software which works as an internediate between the user and operating system ,  it allows user to interact with operating system efficiently. 
@@ -33,3 +46,12 @@ This project explores the concept of shell , how shell works. How it connects th
     @Eren:/$ exit
 
 ```
+
+## Day-3
+### On day-3 , we added one more built-in command for EREN shell , that is export. The export command is a significant command which is used to export environment variables from the one process to its child process or the process invoked by that process.
+### To export an environment variable , on bash we execute following command : 
+```console
+   export VAR_NAME=VALUE
+```
+
+### On EREN shell , we used similar command and syntax for execute export command.
