@@ -12,10 +12,11 @@ void display_prompt(){
     }
 
     const char * home = std::getenv("HOME");
+    unsigned int len = strlen(home);
     
     size_t pos = cur_dir.find(home);
     if(pos != std::string::npos){
-        cur_dir.replace(pos , home.length() , "~");
+        cur_dir.replace(pos , len , "~");
     }
 
     
@@ -33,7 +34,7 @@ void clean_vector(std::vector<string>& vec){
 }
 
 bool is_built_in(const std::string& cmd){
-    if(cmd == "cd" || cmd == "exit" || cmd == "pwd"){
+    if(cmd == "cd" || cmd == "exit" || cmd == "pwd" || cmd == "export"){
         return true;
     }
 
@@ -128,6 +129,9 @@ COMM_STAT command_Dispatcher(comm_struct& cmd){
         }
         else if(cmd.comp[0] == "exit"){
             return COMM_STAT::EXIT_REQUESTED;
+        }
+        else if(cmd.comp[0] == "export"){
+            builtin_succ = builtin_export(cmd.comp);
         }
         else{
             cout<<"No commands in the terminal"<<endl;
