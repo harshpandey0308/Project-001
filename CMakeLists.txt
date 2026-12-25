@@ -24,5 +24,5 @@ add_executable(Project-001
 
 target_compile_options(Project-001 PRIVATE
     $<$<COMPILE_LANGUAGE:C>: -Wall;-Wextra;-Wpedantic>
-    $<$<COMPILE_LANGUAGE:CXX>: -Wall;-Wextra;-Wpedantic>
+    $<$<COMPILE_LANGUAGE:CXX>: -Wall;-Wextra;-Wpedantic;-g;-O0>
 )
