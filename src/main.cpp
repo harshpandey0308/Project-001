@@ -34,7 +34,7 @@ void clean_vector(std::vector<string>& vec){
 }
 
 bool is_built_in(const std::string& cmd){
-    if(cmd == "cd" || cmd == "exit" || cmd == "pwd" || cmd == "export"){
+    if(cmd == "cd" || cmd == "exit" || cmd == "pwd" || cmd == "export" || cmd == "unset"){
         return true;
     }
 
@@ -132,6 +132,9 @@ COMM_STAT command_Dispatcher(comm_struct& cmd){
         }
         else if(cmd.comp[0] == "export"){
             builtin_succ = builtin_export(cmd.comp);
+        }
+        else if(cmd.comp[0] == "unset"){
+            builtin_succ = builtin_unset(cmd.comp);
         }
         else{
             cout<<"No commands in the terminal"<<endl;
