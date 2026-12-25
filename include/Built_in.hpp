@@ -19,4 +19,6 @@ int builtin_pwd();
 
 int builtin_export(const std::vector<std::string>& cmd);
 
+int builtin_unset(std::vector<std::string>& cmd_Args);
+
 #endif
