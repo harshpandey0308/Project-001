@@ -74,7 +74,7 @@ int builtin_export(const std::vector<std::string>& cmd){
         }
     }
     else{
-        for(size_t j=0 ; j<cmd.size() ; j++){
+        for(size_t j=1 ; j<cmd.size() ; j++){
             unsigned int pos = cmd[j].find("=");
             if(pos != std::string::npos){
                 std::string name = cmd[j].substr(0 , pos);
@@ -128,6 +128,36 @@ int builtin_export(const std::vector<std::string>& cmd){
     
 
     return 0;
+}
+
+int builtin_unset(std::vector<std::string>& cmd_args){
+    if(cmd_args.size() < 2){
+        return 0;
+    }
+    else if(cmd_args.size() > 1){
+        
+        for(long unsigned int i=1 ; i<cmd_args.size() ; i++){
+            const char *var1 = cmd_args[i].c_str();
+            if(isalpha((unsigned char)var1[0]) || var1[0] == '_'){
+                int j=1;
+                int n = strlen(var1);
+                if(i<n && (isalnum((unsigned char)var1[j]) || var1[j] != '-')){
+                    j++;
+                }
+
+                if(j == n){
+                    int unset_env = unsetenv(var1);
+                    if(unset_env == -1){
+                        cerr<<"unset failed"<<'\n';
+                        return -1;
+                    }
+                    else{
+                        return 0;
+                    }
+                }
+            }
+        }
+    }
 }
 
 
