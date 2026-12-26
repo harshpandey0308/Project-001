@@ -2,16 +2,16 @@
 This project explores the concept of shell , how shell works. How it connects the user to the kernel and how it parse and executes the user commands. The aim of this project is to create a small working shell.
 
 ```console
-    ________     _______      ________ 
-   |            |      |     |           |\        |
-   |            |      |     |           | \       |
-   |            |      |     |           |  \      |
-   |            |______|     |           |   \     |   
-   |_______     |\           |_______    |    \    |
-   |            | \          |           |     \   |
-   |            |  \         |           |      \  | 
-   |            |   \        |           |       \ |
-   |_______     |    \       |________   |        \|
+    ________     _______      ________                       _ _ _ _ _ _ _                     _ _ _ _ _ 
+   |            |      |     |           |\        |        |                  |         |    |            |                |
+   |            |      |     |           | \       |        |                  |         |    |            |                | 
+   |            |      |     |           |  \      |        |                  |         |    |            |                |
+   |            |______|     |           |   \     |        |_ _ _ _ _ _ _     |         |    |            |                | 
+   |_______     |\           |_______    |    \    |                      |    |_ _ _ _ _|    |_ _ _ _ _   |                |
+   |            | \          |           |     \   |                      |    |         |    |            |                |
+   |            |  \         |           |      \  |                      |    |         |    |            |                |
+   |            |   \        |           |       \ |                      |    |         |    |            |                |
+   |_______     |    \       |________   |        \|        |_ _ _ _ _ _ _|    |         |    |_ _ _ _ _   |_ _ _ _ _ _ _/  |_ _ _ _ _ _ _ _ _/
 ```
 
 
@@ -55,3 +55,9 @@ This project explores the concept of shell , how shell works. How it connects th
 ```
 
 ### On EREN shell , we used similar command and syntax for execute export command.
+### There is a similar command like export to delete the variable from the current process, that command is 'unset' , which delete all the variable given to command. The unset command calls unsetenv() syscall for deleting the given variables.
+```console
+   unset var1 var2 . . .
+```
+
+### There can be any number of variable deleted in a single unset command. The EREN shell , when unset command execute , first validate the variables i.e. they must be either start from an alphabet or '_' , they cannot contain '-' but they can contain number within the variable but not as a first character.
