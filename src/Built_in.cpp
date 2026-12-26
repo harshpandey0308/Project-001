@@ -141,7 +141,7 @@ int builtin_unset(std::vector<std::string>& cmd_args){
             if(isalpha((unsigned char)var1[0]) || var1[0] == '_'){
                 int j=1;
                 int n = strlen(var1);
-                if(i<n && (isalnum((unsigned char)var1[j]) || var1[j] != '-')){
+                while(j<n && (isalnum((unsigned char)var1[j]) || var1[j] == '_')){
                     j++;
                 }
 
@@ -152,12 +152,20 @@ int builtin_unset(std::vector<std::string>& cmd_args){
                         return -1;
                     }
                     else{
-                        return 0;
+                        continue;
                     }
+                    
                 }
+                else{
+                    cerr<<"Invalid environment variable "<<'\n';
+                }
+            }
+            else{
+                cerr<<"Invalid environment variable"<<'\n';
             }
         }
     }
+    return 0;
 }
 
 
