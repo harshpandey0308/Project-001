@@ -18,9 +18,10 @@ add_executable(Project-001
     src/Built_in.cpp
 )
 
-# target_include_directories(Project-001
-    # ${PROJECT_SOURCE_DIR}/include
-# )
+target_include_directories(Project-001
+    PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
 
 target_compile_options(Project-001 PRIVATE
     $<$<COMPILE_LANGUAGE:C>: -Wall;-Wextra;-Wpedantic>
