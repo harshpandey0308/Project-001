@@ -1,38 +1,43 @@
 #include<iostream>
 #include<vector>
 #include<string>
-
-int var_Expansion(std::string& args){
+#include"echo.hpp"
+std::string var_Expansion(std::string& args){
     unsigned int n = args.size();
 
+    std::string str;
     unsigned int i;
     for(i=0 ; i<n ; i++){
         if(args[i] == '$'){
             unsigned int j = i;
-            unsigned int del_pos = args.find('/');
-
-            if(del_pos == std::string::npos){
-              cerr<<"invalid position"<<'\n';
-            }
 
             j++;
             std::string var1;
-            if(std::isalpha((unsigned char)args[j]) || args[j] == '_'){
+            if(j<n && (std::isalpha((unsigned char)args[j]) || args[j] == '_')){
                 var1.push_back(args[j]);
                 j++;
-                while(j<n &&(std::alnum((unsigned char)args[j]) || args[j] == '_')){
+                while(j<n &&(std::isalnum((unsigned char)args[j]) || args[j] == '_')){
                     var1.push_back(args[j]);
                     j++;
                 }
             }
 
-            if(j != del_pos){
-                cerr<<"Invalid variable name"<<'\n';
+            const char *path = getenv(var1.c_str());
+            if(path == nullptr){
+               path = "";
             }
 
+            std::string value(path);
 
-            unsigned int var_len = var1.size();
-            args.replace(i , var_len , var1);
+            unsigned int value_len = value.size();
+            str += value;
+            
+            i = j;
+        }
+        else{
+            str.push_back(args[i]);
         }
     }
+    
+    return str;
 }
