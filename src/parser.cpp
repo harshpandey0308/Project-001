@@ -1,7 +1,7 @@
 #include<iostream>
 #include<sstream>
 #include<string>
-#include"../include/parser.hpp"
+#include"parser.hpp"
 
 
 bool parse_command(const std::string& command , comm_struct& args){
