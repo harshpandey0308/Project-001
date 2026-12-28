@@ -1,4 +1,6 @@
-#include"../include/Built_in.hpp"
+#include"Built_in.hpp"
+#include"echo.hpp"
+
 
 using namespace std;
 
@@ -168,6 +170,14 @@ int builtin_unset(std::vector<std::string>& cmd_args){
     return 0;
 }
 
+
+int builtin_echo(std::vector<std::string>& args){
+    std::string expand_var =  var_Expansion(args[1]);
+
+    cout<<expand_var<<'\n';
+
+    return 0;
+}
 
 /*
 ########### COMMAND DISPATCHER ##############
