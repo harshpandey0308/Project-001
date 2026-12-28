@@ -1,5 +1,5 @@
-#include"../include/shell.hpp"
-#include"../include/Built_in.hpp"
+#include"shell.hpp"
+#include"Built_in.hpp"
 
 using namespace std;
 
@@ -34,7 +34,7 @@ void clean_vector(std::vector<string>& vec){
 }
 
 bool is_built_in(const std::string& cmd){
-    if(cmd == "cd" || cmd == "exit" || cmd == "pwd" || cmd == "export" || cmd == "unset"){
+    if(cmd == "cd" || cmd == "exit" || cmd == "pwd" || cmd == "export" || cmd == "unset" || cmd == "echo"){
         return true;
     }
 
@@ -135,6 +135,9 @@ COMM_STAT command_Dispatcher(comm_struct& cmd){
         }
         else if(cmd.comp[0] == "unset"){
             builtin_succ = builtin_unset(cmd.comp);
+        }
+        else if(cmd.comp[0] == "echo"){
+            builtin_succ = builtin_echo(cmd.comp);
         }
         else{
             cout<<"No commands in the terminal"<<endl;
