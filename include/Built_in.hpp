@@ -6,8 +6,9 @@
 #include<string>
 #include<cctype>
 #include<cstdlib>
-#include"../include/shell.hpp"
-#include"../include/parser.hpp"
+#include"shell.hpp"
+#include"parser.hpp"
+#include"echo.hpp"
 
 extern char **env;
 
@@ -20,5 +21,7 @@ int builtin_pwd();
 int builtin_export(const std::vector<std::string>& cmd);
 
 int builtin_unset(std::vector<std::string>& cmd_Args);
+
+int builtin_echo(std::vector<std::string>& cmd);
 
 #endif
