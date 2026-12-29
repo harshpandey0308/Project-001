@@ -16,6 +16,7 @@ add_executable(Project-001
     src/main.cpp
     src/parser.cpp
     src/Built_in.cpp
+    src/echo.cpp
 )
 
 target_include_directories(Project-001
