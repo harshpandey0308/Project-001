@@ -1,7 +1,10 @@
 #include<iostream>
 #include<vector>
 #include<string>
+#include<cctype>
 #include"echo.hpp"
+
+
 std::string var_Expansion(std::string& args){
     unsigned int n = args.size();
 
@@ -33,6 +36,7 @@ std::string var_Expansion(std::string& args){
             str += value;
             
             i = j;
+            i--;
         }
         else{
             str.push_back(args[i]);
