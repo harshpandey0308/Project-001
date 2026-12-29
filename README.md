@@ -61,3 +61,9 @@ This project explores the concept of shell , how shell works. How it connects th
 ```
 
 ### There can be any number of variable deleted in a single unset command. The EREN shell , when unset command execute , first validate the variables i.e. they must be either start from an alphabet or '_' , they cannot contain '-' but they can contain number within the variable but not as a first character.
+
+## Day-4
+### Now we have integrate multiple small commands into our shell , today we are going to add one more command , echo , it performs variable expansion that is , it write back the value of the environment or shell variables into the terminal interface. It also prints normal quoted string literals into the terminal. This command can take three different kinds of arguments - 
+###   - first is normal arguments which contains environment/shell variable without any quotation and the output contains the value of the given   variable.
+###   - Second type is single quoted arguments which consist of variable or strings within a single quotes. The string print same as given. But the variable which is expected to be expand and return back with its value , does not perform expansion as the single quotes rstrict the variable expansion and treats the variable as a normal string.
+###   - Third type is the double quoted argument , this allows variables to be expand and print their values. It also print normal string.
