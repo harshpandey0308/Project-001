@@ -34,17 +34,33 @@ bool parse_command(const std::string& command , comm_struct& args){
     unsigned long int length = command.length();
 
     pos++;
+    int i=1;
+    size_t arg_end = 0;
     while(pos != length){
         if(command[pos] == '\''){
             args.ARGS_STATE::SINGLE_QUOTED;
-            size_t quote_end = command.find('\'' , pos + 1);
+            arg_end = command.find('\'' , pos + 1);
 
-            if(quote_end != std::string::npos){
-                args.comp[1] = command::substr(pos + 1 , quote_end - pos);
+            if(arg_end != std::string::npos){
+                args.comp[i] = command::substr(pos + 1 , arg_end - pos);
+            }
+        }
+        else if(command[pos] == '"'){
+            args.ARGS_STATE::DOUBLE_QUOTED;
+            arg_end = command.find('"' , pos + 1);
+
+            if(arg_end != std::string::npos){
+                args.comp[i] = command::substr(pos+1 , arg_end - pos);
+            }
+        }
+        else{
+            arg_end = command.find(" " , pos+1);
+
+            if(arg_end != std::string::npos){
+                args.comp[i] = command::substr(pos+1 , arg_end - pos);
             }
         }
         args.ARGS_STATE::NORMAL;
-
-        if()
+        pos = arg_end;
     }
 }
